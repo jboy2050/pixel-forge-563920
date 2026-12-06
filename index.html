@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fffaf0" />
   <title>Pixel Forge — Mini Games</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,19 +26,36 @@
     .hero-main p { max-width:470px;font-size:18px;line-height:1.5; }
     .eyebrow { display:inline-block;border:2px solid currentColor;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px; }
     .game-stage { background:var(--yellow); box-shadow:8px 8px 0 var(--ink); display:grid;place-items:center; }
-    .cookie { width:210px;height:210px;border:4px solid var(--ink);border-radius:50%;background:#c98a52;box-shadow:10px 10px 0 var(--ink);cursor:pointer;transition:.08s;position:relative; }
+    .cookie { width:210px;height:210px;border:4px solid var(--ink);border-radius:50%;background:#c98a52;box-shadow:10px 10px 0 var(--ink);cursor:pointer;transition:.08s;position:relative;touch-action:manipulation; }
     .cookie:active { transform:translate(6px,6px); box-shadow:4px 4px 0 var(--ink); }
     .chip { position:absolute;width:29px;height:29px;background:var(--ink);border-radius:50%; }.chip:nth-child(1){left:48px;top:38px}.chip:nth-child(2){right:42px;top:62px}.chip:nth-child(3){left:92px;bottom:38px}.chip:nth-child(4){right:24px;bottom:75px}.chip:nth-child(5){left:28px;bottom:80px}
     .score { position:absolute;top:18px;left:22px;font-family:"Press Start 2P";font-size:13px; }
     .section-head { display:flex;align-items:end;justify-content:space-between;margin:42px 0 18px; }
     h2 { margin:0;font-size:27px; } .section-head span { color:#77759a;font-weight:800; }
     .games { display:grid;grid-template-columns:repeat(3,1fr);gap:20px; }
-    .game-card { border:3px solid var(--ink);border-radius:20px;padding:18px;background:white;box-shadow:5px 5px 0 var(--ink); }
+    .game-card { border:3px solid var(--ink);border-radius:20px;padding:18px;background:white;box-shadow:5px 5px 0 var(--ink);display:flex;flex-direction:column; }
     .game-art { height:155px;border:2px solid var(--ink);border-radius:13px;margin-bottom:16px;display:grid;place-items:center;font-family:"Press Start 2P";font-size:28px; }
     .art1{background:var(--pink)}.art2{background:var(--green)}.art3{background:#a9c7ff}
-    .game-card h3 { margin:4px 0 6px;font-size:20px }.game-card p{margin:0;color:#77759a;font-size:14px}
+    .game-card h3 { margin:4px 0 6px;font-size:20px }.game-card p{margin:0 0 16px;color:#77759a;font-size:14px;flex:1}
+    button { font:inherit; }
+    .play-button,.creator button,.game-action { border:3px solid var(--ink);border-radius:12px;background:var(--yellow);color:var(--ink);padding:11px 16px;font-weight:800;font-size:15px;cursor:pointer;box-shadow:3px 3px 0 var(--ink); }
+    .play-button:hover,.creator button:hover,.game-action:hover { transform:translateY(-1px); }
     .creator { margin-top:28px;border:3px solid var(--ink);border-radius:24px;padding:28px;background:var(--ink);color:white;display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px; }
-    .creator h2 { margin-bottom:8px }.creator p{margin:0;color:#cbcbed}.creator button { border:3px solid white;border-radius:14px;background:var(--pink);color:var(--ink);padding:16px 22px;font-weight:800;font-size:16px;cursor:pointer; }
+    .creator h2 { margin-bottom:8px }.creator p{margin:0;color:#cbcbed}.creator button { border-color:white;background:var(--pink); }
+    .modal { position:fixed;inset:0;background:#171735c9;display:none;place-items:center;padding:18px;z-index:5; }
+    .modal.open { display:grid; }
+    .dialog { width:min(620px,100%);max-height:min(760px,92vh);overflow:auto;background:var(--cream);border:3px solid var(--ink);border-radius:22px;padding:24px;box-shadow:8px 8px 0 #11112a; }
+    .dialog-head { display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px; }
+    .dialog-head h2 { font-size:22px; }.close-button { border:2px solid var(--ink);background:white;border-radius:10px;width:40px;height:40px;font-size:22px;cursor:pointer; }
+    .game-status { font-weight:800;margin:8px 0 16px; }
+    .play-area { min-height:250px;background:white;border:2px solid var(--ink);border-radius:14px;padding:16px;display:grid;place-items:center; }
+    .tap-target { border:3px solid var(--ink);background:var(--pink);border-radius:50%;width:116px;height:116px;font-size:46px;cursor:pointer;touch-action:manipulation; }
+    .catch-field { position:relative;width:100%;height:280px;background:#dff8ed;border:2px solid var(--ink);border-radius:12px;overflow:hidden; }
+    .falling-star { position:absolute;border:0;background:transparent;font-size:36px;cursor:pointer;touch-action:manipulation; }
+    .memory-grid { display:grid;grid-template-columns:repeat(4,minmax(45px,70px));gap:9px;justify-content:center; }
+    .memory-tile { width:100%;aspect-ratio:1;border:2px solid var(--ink);border-radius:10px;background:#a9c7ff;font-size:26px;cursor:pointer; }
+    .dialog-actions { display:flex;gap:12px;align-items:center;margin-top:14px;flex-wrap:wrap; }
+    .hint { color:#77759a;font-size:14px;margin:12px 0 0; }
     @media(max-width:800px){.navlinks a{display:none}.hero{grid-template-columns:1fr}.hero-main h1{font-size:36px}.games{grid-template-columns:1fr}.creator{grid-template-columns:1fr}.hero-card{min-height:300px}}
   </style>
 </head>
@@ -46,21 +64,83 @@
   <main>
     <section class="hero">
       <div class="hero-card hero-main"><span class="eyebrow">Fresh from the forge</span><h1>One more click.<br>One more high score.</h1><p>Quick games, silly challenges, and endless reasons to say “just one more round.”</p></div>
-      <div class="hero-card game-stage"><div class="score">SCORE <span id="score">0</span></div><div class="cookie" id="cookie" aria-label="Click cookie"><i class="chip"></i><i class="chip"></i><i class="chip"></i><i class="chip"></i><i class="chip"></i></div></div>
+      <div class="hero-card game-stage"><div class="score">COOKIES <span id="score">0</span></div><button class="cookie" id="cookie" aria-label="Click to bake a cookie"><i class="chip"></i><i class="chip"></i><i class="chip"></i><i class="chip"></i><i class="chip"></i></button></div>
     </section>
-    <div class="section-head" id="games"><h2>Pick a game</h2><span>3 games available</span></div>
+    <div class="section-head" id="games"><h2>Pick a game</h2><span>Tap Play to start</span></div>
     <section class="games">
-      <article class="game-card"><div class="game-art art1">🍪</div><h3>Cookie Rush</h3><p>Tap fast. Stack cookies. Upgrade your bakery.</p></article>
-      <article class="game-card"><div class="game-art art2">★</div><h3>Star Catcher</h3><p>Move quickly and catch every falling star.</p></article>
-      <article class="game-card"><div class="game-art art3">◆</div><h3>Gem Dash</h3><p>A tiny puzzle for your biggest break.</p></article>
+      <article class="game-card"><div class="game-art art1">🍪</div><h3>Cookie Rush</h3><p>Tap the cookie as many times as you can in 10 seconds.</p><button class="play-button" data-game="cookie">Play Cookie Rush →</button></article>
+      <article class="game-card"><div class="game-art art2">★</div><h3>Star Catcher</h3><p>Catch the stars before time runs out. You have 20 seconds.</p><button class="play-button" data-game="stars">Play Star Catcher →</button></article>
+      <article class="game-card"><div class="game-art art3">◆</div><h3>Gem Dash</h3><p>Flip the tiles and find all eight matching gem pairs.</p><button class="play-button" data-game="memory">Play Gem Dash →</button></article>
     </section>
-    <section class="creator" id="creator"><div><h2>Create with AI</h2><p>Describe a game and turn your idea into a playable Pixel Forge prototype.</p></div><button onclick="alert('AI game creator ready for API connection!')">Create a game →</button></section>
+    <section class="creator" id="creator"><div><h2>Create with AI</h2><p>The creator needs an AI API provider and a securely stored server-side API key before it can generate games.</p></div><button id="apiInfo">Set up AI connection →</button></section>
   </main>
+  <div class="modal" id="gameModal" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+    <div class="dialog"><div class="dialog-head"><h2 id="dialogTitle">Game</h2><button class="close-button" id="closeModal" aria-label="Close game">×</button></div><div class="game-status" id="gameStatus" aria-live="polite"></div><div class="play-area" id="playArea"></div><div class="dialog-actions"><button class="game-action" id="startGame">Start game</button><button class="game-action" id="restartGame" hidden>Play again</button></div><p class="hint" id="gameHint"></p></div>
+  </div>
   <script>
-    let points = Number(localStorage.getItem('pixelPoints') || 0);
-    const score = document.getElementById('score');
-    score.textContent = points;
-    document.getElementById('cookie').addEventListener('click', () => { points++; score.textContent=points; localStorage.setItem('pixelPoints', points); });
+    const scoreEl = document.getElementById('score');
+    const cookie = document.getElementById('cookie');
+    const modal = document.getElementById('gameModal');
+    const title = document.getElementById('dialogTitle');
+    const status = document.getElementById('gameStatus');
+    const area = document.getElementById('playArea');
+    const hint = document.getElementById('gameHint');
+    const startButton = document.getElementById('startGame');
+    const replayButton = document.getElementById('restartGame');
+    let totalCookies = Number(localStorage.getItem('pixelPoints') || 0);
+    let activeGame = '';
+    let roundTimer = null;
+    let starTimer = null;
+    let roundScore = 0;
+    scoreEl.textContent = totalCookies;
+
+    cookie.addEventListener('click', () => { totalCookies++; scoreEl.textContent = totalCookies; localStorage.setItem('pixelPoints', String(totalCookies)); });
+    document.querySelectorAll('[data-game]').forEach(button => button.addEventListener('click', () => openGame(button.dataset.game)));
+    document.getElementById('closeModal').addEventListener('click', closeGame);
+    modal.addEventListener('click', event => { if (event.target === modal) closeGame(); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape' && modal.classList.contains('open')) closeGame(); });
+    startButton.addEventListener('click', startRound);
+    replayButton.addEventListener('click', startRound);
+    document.getElementById('apiInfo').addEventListener('click', () => alert('To connect the AI creator, choose an API provider (for example OpenAI or Gemini). The API key must be stored as a server-side secret, not in this public HTML file. Tell me which provider you want and I can add the secure backend.'));
+
+    function clearRound() { clearInterval(roundTimer); clearInterval(starTimer); roundTimer = null; starTimer = null; }
+    function openGame(game) {
+      clearRound(); activeGame = game; roundScore = 0; modal.classList.add('open'); replayButton.hidden = true; startButton.hidden = false;
+      if (game === 'cookie') { title.textContent = 'Cookie Rush'; status.textContent = 'Ready? Tap fast for 10 seconds!'; hint.textContent = 'Each tap bakes one cookie. Your all-time count is saved on this device.'; area.innerHTML = '<button class="tap-target" id="tapTarget" aria-label="Tap to bake">🍪</button>'; }
+      if (game === 'stars') { title.textContent = 'Star Catcher'; status.textContent = 'Ready? Catch as many stars as you can!'; hint.textContent = 'Tap or click each star. A new one appears as you catch it.'; area.innerHTML = '<div class="catch-field" id="catchField"></div>'; }
+      if (game === 'memory') { title.textContent = 'Gem Dash'; status.textContent = 'Find all matching gem pairs.'; hint.textContent = 'Choose two tiles at a time. Try to finish in as few moves as possible.'; area.innerHTML = '<div class="memory-grid" id="memoryGrid"></div>'; }
+    }
+    function closeGame() { clearRound(); modal.classList.remove('open'); }
+    function startRound() {
+      clearRound(); roundScore = 0; startButton.hidden = true; replayButton.hidden = true;
+      if (activeGame === 'cookie') startCookieRound();
+      if (activeGame === 'stars') startStarRound();
+      if (activeGame === 'memory') startMemoryRound();
+    }
+    function startCookieRound() {
+      let seconds = 10; status.textContent = `Score: 0 · ${seconds}s`;
+      const target = document.getElementById('tapTarget');
+      target.onclick = () => { roundScore++; totalCookies++; scoreEl.textContent = totalCookies; localStorage.setItem('pixelPoints', String(totalCookies)); status.textContent = `Score: ${roundScore} · ${seconds}s`; };
+      roundTimer = setInterval(() => { seconds--; status.textContent = `Score: ${roundScore} · ${seconds}s`; if (seconds <= 0) finishRound(`Time! You baked ${roundScore} cookies.`); }, 1000);
+    }
+    function startStarRound() {
+      let seconds = 20; status.textContent = `Stars: 0 · ${seconds}s`; const field = document.getElementById('catchField');
+      const spawn = () => { if (!field.isConnected) return; field.innerHTML = ''; const star = document.createElement('button'); star.className = 'falling-star'; star.textContent = '⭐'; star.setAttribute('aria-label','Catch star'); star.style.left = `${5 + Math.random()*78}%`; star.style.top = `${5 + Math.random()*70}%`; star.onclick = () => { roundScore++; status.textContent = `Stars: ${roundScore} · ${seconds}s`; spawn(); }; field.appendChild(star); };
+      spawn(); starTimer = setInterval(spawn, 1150);
+      roundTimer = setInterval(() => { seconds--; status.textContent = `Stars: ${roundScore} · ${seconds}s`; if (seconds <= 0) finishRound(`Time! You caught ${roundScore} stars.`); }, 1000);
+    }
+    function startMemoryRound() {
+      const gems = ['💎','🔶','🟣','🟢','🔷','❤️','⭐','🟡'];
+      const cards = [...gems, ...gems].sort(() => Math.random() - 0.5).map((gem,index) => ({gem,index,matched:false}));
+      let flipped = []; let locked = false; let moves = 0; let matches = 0; status.textContent = 'Moves: 0 · Pairs: 0/8';
+      const grid = document.getElementById('memoryGrid');
+      cards.forEach(card => { const tile = document.createElement('button'); tile.className = 'memory-tile'; tile.textContent = '❔'; tile.setAttribute('aria-label','Hidden gem'); tile.onclick = () => {
+        if (locked || card.matched || flipped.some(item => item.card === card)) return;
+        tile.textContent = card.gem; flipped.push({card,tile});
+        if (flipped.length === 2) { moves++; locked = true; const [a,b] = flipped; if (a.card.gem === b.card.gem) { a.card.matched = b.card.matched = true; matches++; flipped = []; locked = false; status.textContent = `Moves: ${moves} · Pairs: ${matches}/8`; if (matches === 8) finishRound(`You found all the pairs in ${moves} moves!`); } else { status.textContent = `Moves: ${moves} · Pairs: ${matches}/8`; setTimeout(() => { a.tile.textContent = b.tile.textContent = '❔'; flipped = []; locked = false; }, 700); } }
+      }; grid.appendChild(tile); });
+    }
+    function finishRound(message) { clearRound(); status.textContent = message; startButton.hidden = true; replayButton.hidden = false; }
   </script>
 </body>
 </html>
