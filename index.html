@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pixel Forge — Mini Games</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    :root { --ink:#20204a; --cream:#fffaf0; --purple:#6867d8; --pink:#ff9ed1; --yellow:#ffd75d; --green:#7fd7b4; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:"DM Sans",sans-serif; color:var(--ink); background:var(--cream); }
+    nav { height:82px; display:flex; align-items:center; justify-content:space-between; padding:0 5vw; border-bottom:3px solid var(--ink); background:white; }
+    .brand { display:flex; align-items:center; gap:12px; font-family:"Press Start 2P",monospace; font-size:14px; }
+    .logo { width:38px;height:38px;border:3px solid var(--ink);border-radius:10px;background:var(--yellow);box-shadow:3px 3px 0 var(--ink); }
+    .navlinks { display:flex; gap:28px; align-items:center; font-weight:800; }
+    .navlinks a { color:inherit;text-decoration:none; }
+    .avatar { width:42px;height:42px;border:3px solid var(--ink);border-radius:50%;background:var(--pink);display:grid;place-items:center;font-family:"Press Start 2P";font-size:11px; }
+    main { max-width:1180px; margin:auto; padding:52px 24px 80px; }
+    .hero { display:grid; grid-template-columns:1.15fr .85fr; gap:24px; margin-bottom:28px; }
+    .hero-card { min-height:340px; border:3px solid var(--ink); border-radius:24px; padding:42px; position:relative; overflow:hidden; }
+    .hero-main { background:var(--purple); color:white; box-shadow:8px 8px 0 var(--ink); }
+    .hero-main h1 { margin:16px 0 18px; max-width:520px; font-size:46px; line-height:1.05; }
+    .hero-main p { max-width:470px;font-size:18px;line-height:1.5; }
+    .eyebrow { display:inline-block;border:2px solid currentColor;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px; }
+    .game-stage { background:var(--yellow); box-shadow:8px 8px 0 var(--ink); display:grid;place-items:center; }
+    .cookie { width:210px;height:210px;border:4px solid var(--ink);border-radius:50%;background:#c98a52;box-shadow:10px 10px 0 var(--ink);cursor:pointer;transition:.08s;position:relative; }
+    .cookie:active { transform:translate(6px,6px); box-shadow:4px 4px 0 var(--ink); }
+    .chip { position:absolute;width:29px;height:29px;background:var(--ink);border-radius:50%; }.chip:nth-child(1){left:48px;top:38px}.chip:nth-child(2){right:42px;top:62px}.chip:nth-child(3){left:92px;bottom:38px}.chip:nth-child(4){right:24px;bottom:75px}.chip:nth-child(5){left:28px;bottom:80px}
+    .score { position:absolute;top:18px;left:22px;font-family:"Press Start 2P";font-size:13px; }
+    .section-head { display:flex;align-items:end;justify-content:space-between;margin:42px 0 18px; }
+    h2 { margin:0;font-size:27px; } .section-head span { color:#77759a;font-weight:800; }
+    .games { display:grid;grid-template-columns:repeat(3,1fr);gap:20px; }
+    .game-card { border:3px solid var(--ink);border-radius:20px;padding:18px;background:white;box-shadow:5px 5px 0 var(--ink); }
+    .game-art { height:155px;border:2px solid var(--ink);border-radius:13px;margin-bottom:16px;display:grid;place-items:center;font-family:"Press Start 2P";font-size:28px; }
+    .art1{background:var(--pink)}.art2{background:var(--green)}.art3{background:#a9c7ff}
+    .game-card h3 { margin:4px 0 6px;font-size:20px }.game-card p{margin:0;color:#77759a;font-size:14px}
+    .creator { margin-top:28px;border:3px solid var(--ink);border-radius:24px;padding:28px;background:var(--ink);color:white;display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px; }
+    .creator h2 { margin-bottom:8px }.creator p{margin:0;color:#cbcbed}.creator button { border:3px solid white;border-radius:14px;background:var(--pink);color:var(--ink);padding:16px 22px;font-weight:800;font-size:16px;cursor:pointer; }
+    @media(max-width:800px){.navlinks a{display:none}.hero{grid-template-columns:1fr}.hero-main h1{font-size:36px}.games{grid-template-columns:1fr}.creator{grid-template-columns:1fr}.hero-card{min-height:300px}}
+  </style>
+</head>
+<body>
+  <nav><div class="brand"><div class="logo"></div><span>PIXEL FORGE</span></div><div class="navlinks"><a href="#games">Games</a><a href="#creator">AI Creator</a><div class="avatar">PF</div></div></nav>
+  <main>
+    <section class="hero">
+      <div class="hero-card hero-main"><span class="eyebrow">Fresh from the forge</span><h1>One more click.<br>One more high score.</h1><p>Quick games, silly challenges, and endless reasons to say “just one more round.”</p></div>
+      <div class="hero-card game-stage"><div class="score">SCORE <span id="score">0</span></div><div class="cookie" id="cookie" aria-label="Click cookie"><i class="chip"></i><i class="chip"></i><i class="chip"></i><i class="chip"></i><i class="chip"></i></div></div>
+    </section>
+    <div class="section-head" id="games"><h2>Pick a game</h2><span>3 games available</span></div>
+    <section class="games">
+      <article class="game-card"><div class="game-art art1">🍪</div><h3>Cookie Rush</h3><p>Tap fast. Stack cookies. Upgrade your bakery.</p></article>
+      <article class="game-card"><div class="game-art art2">★</div><h3>Star Catcher</h3><p>Move quickly and catch every falling star.</p></article>
+      <article class="game-card"><div class="game-art art3">◆</div><h3>Gem Dash</h3><p>A tiny puzzle for your biggest break.</p></article>
+    </section>
+    <section class="creator" id="creator"><div><h2>Create with AI</h2><p>Describe a game and turn your idea into a playable Pixel Forge prototype.</p></div><button onclick="alert('AI game creator ready for API connection!')">Create a game →</button></section>
+  </main>
+  <script>
+    let points = Number(localStorage.getItem('pixelPoints') || 0);
+    const score = document.getElementById('score');
+    score.textContent = points;
+    document.getElementById('cookie').addEventListener('click', () => { points++; score.textContent=points; localStorage.setItem('pixelPoints', points); });
+  </script>
+</body>
+</html>
