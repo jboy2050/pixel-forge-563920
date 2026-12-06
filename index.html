@@ -1,212 +1,50 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#fffaf0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffaf0">
   <title>Pixel Forge — Mini Games</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
   <style>
-    :root { --ink:#20204a; --cream:#fffaf0; --purple:#6867d8; --pink:#ff9ed1; --yellow:#ffd75d; --green:#7fd7b4; }
-    * { box-sizing:border-box; }
-    body { margin:0; font-family:"DM Sans",sans-serif; color:var(--ink); background:var(--cream); }
-    nav { height:82px; display:flex; align-items:center; justify-content:space-between; padding:0 5vw; border-bottom:3px solid var(--ink); background:white; }
-    .brand { display:flex; align-items:center; gap:12px; font-family:"Press Start 2P",monospace; font-size:14px; }
-    .logo { width:38px;height:38px;border:3px solid var(--ink);border-radius:10px;background:var(--yellow);box-shadow:3px 3px 0 var(--ink); }
-    .navlinks { display:flex; gap:28px; align-items:center; font-weight:800; }
-    .navlinks a { color:inherit;text-decoration:none; }
-    .avatar { width:42px;height:42px;border:3px solid var(--ink);border-radius:50%;background:var(--pink);display:grid;place-items:center;font-family:"Press Start 2P";font-size:11px; }
-    main { max-width:1180px; margin:auto; padding:52px 24px 80px; }
-    .hero { display:grid; grid-template-columns:1.15fr .85fr; gap:24px; margin-bottom:28px; }
-    .hero-card { min-height:340px; border:3px solid var(--ink); border-radius:24px; padding:42px; position:relative; overflow:hidden; }
-    .hero-main { background:var(--purple); color:white; box-shadow:8px 8px 0 var(--ink); }
-    .hero-main h1 { margin:16px 0 18px; max-width:520px; font-size:46px; line-height:1.05; }
-    .hero-main p { max-width:470px;font-size:18px;line-height:1.5; }
-    .eyebrow { display:inline-block;border:2px solid currentColor;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px; }
-    .game-stage { background:var(--yellow); box-shadow:8px 8px 0 var(--ink); display:grid;place-items:center; }
-    .cookie { width:210px;height:210px;border:4px solid var(--ink);border-radius:50%;background:#c98a52;box-shadow:10px 10px 0 var(--ink);cursor:pointer;transition:transform .08s;position:relative;touch-action:manipulation; }
-    .cookie:active { transform:translate(6px,6px) scale(.97); }
-    .chip { position:absolute;width:29px;height:29px;background:var(--ink);border-radius:50%; }.chip:nth-child(1){left:48px;top:38px}.chip:nth-child(2){right:42px;top:62px}.chip:nth-child(3){left:92px;bottom:38px}.chip:nth-child(4){right:24px;bottom:75px}.chip:nth-child(5){left:28px;bottom:80px}
-    .score { position:absolute;top:18px;left:22px;font-family:"Press Start 2P";font-size:13px; }
-    .section-head { display:flex;align-items:end;justify-content:space-between;margin:42px 0 18px; }
-    h2 { margin:0;font-size:27px; } .section-head span { color:#77759a;font-weight:800; }
-    .games { display:grid;grid-template-columns:repeat(3,1fr);gap:20px; }
-    .game-card { border:3px solid var(--ink);border-radius:20px;padding:18px;background:white;box-shadow:5px 5px 0 var(--ink);display:flex;flex-direction:column; }
-    .game-art { height:155px;border:2px solid var(--ink);border-radius:13px;margin-bottom:16px;display:grid;place-items:center;font-family:"Press Start 2P";font-size:28px; }
-    .art1{background:var(--pink)}.art2{background:var(--green)}.art3{background:#a9c7ff}
-    .game-card h3 { margin:4px 0 6px;font-size:20px }.game-card p{margin:0 0 16px;color:#77759a;font-size:14px;flex:1}
-    button { font:inherit; }
-    .play-button,.creator button,.game-action { border:3px solid var(--ink);border-radius:12px;background:var(--yellow);color:var(--ink);padding:11px 16px;font-weight:800;font-size:15px;cursor:pointer;box-shadow:3px 3px 0 var(--ink); }
-    .play-button:hover,.creator button:hover,.game-action:hover { transform:translateY(-1px); }
-    button:focus-visible { outline:4px solid #00a6a6;outline-offset:3px; }
-    button:disabled { cursor:not-allowed;opacity:.72; }
-    .creator { margin-top:28px;border:3px solid var(--ink);border-radius:24px;padding:28px;background:var(--ink);color:white;display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px; }
-    .creator h2 { margin-bottom:8px }.creator p{margin:0;color:#cbcbed}.creator button { border-color:white;background:var(--pink); }
-    .modal { position:fixed;inset:0;background:#171735d9;display:none;place-items:center;padding:18px;z-index:5; }
-    .modal.open { display:grid; }
-    .dialog { width:min(620px,100%);max-height:min(760px,92vh);overflow:auto;background:var(--cream);border:3px solid var(--ink);border-radius:22px;padding:24px;box-shadow:8px 8px 0 #11112a; }
-    .dialog-head { display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px; }
-    .dialog-head h2 { font-size:22px; }.close-button { border:2px solid var(--ink);background:white;border-radius:10px;width:40px;height:40px;font-size:22px;cursor:pointer; }
-    .game-status { font-weight:800;margin:8px 0 16px; }
-    .play-area { min-height:250px;background:white;border:2px solid var(--ink);border-radius:14px;padding:16px;display:grid;place-items:center; }
-    .tap-target { border:4px solid var(--ink);background:radial-gradient(circle at 35% 28%,#e6ae70,#bd7645 70%);border-radius:50%;width:clamp(170px,34vmin,310px);aspect-ratio:1;font-size:clamp(70px,14vmin,125px);cursor:pointer;touch-action:manipulation;box-shadow:0 12px 0 #693d34, inset 0 5px 0 #ffffff45;transition:transform .08s,filter .15s; }
-    .tap-target:active:not(:disabled) { transform:scale(.94) translateY(5px);filter:brightness(1.08); }
-    .catch-field { position:relative;width:100%;height:280px;background:#dff8ed;border:2px solid var(--ink);border-radius:12px;overflow:hidden; }
-    .falling-star { position:absolute;border:0;background:transparent;font-size:36px;cursor:pointer;touch-action:manipulation; }
-    .memory-grid { display:grid;grid-template-columns:repeat(4,minmax(45px,70px));gap:9px;justify-content:center; }
-    .memory-tile { width:100%;aspect-ratio:1;border:2px solid var(--ink);border-radius:10px;background:#a9c7ff;font-size:26px;cursor:pointer; }
-    .dialog-actions { display:flex;gap:12px;align-items:center;margin-top:14px;flex-wrap:wrap; }
-    .hint { color:#77759a;font-size:14px;margin:12px 0 0; }
-    .cookie-hud { display:none; }
-    .cookie-fullscreen { padding:0;background:#11112acc; }
-    .cookie-fullscreen.open { display:block; }
-    .cookie-fullscreen .dialog { width:100%;height:100%;max-height:none;max-width:none;overflow:auto;border:0;border-radius:0;padding:clamp(16px,4vw,48px);box-shadow:none;background:radial-gradient(ellipse at 50% 28%,#fff5cf 0,#e8d5ff 45%,#d1ddff 100%);display:flex;flex-direction:column; }
-    .cookie-fullscreen .dialog-head { flex:none; }
-    .cookie-fullscreen .dialog-head h2 { font-size:clamp(20px,3vw,34px); }
-    .cookie-fullscreen .cookie-hud { display:flex;justify-content:center;gap:clamp(12px,4vw,42px);flex-wrap:wrap;margin:clamp(10px,3vh,28px) 0; }
-    .hud-card { min-width:125px;text-align:center;padding:12px 18px;border:2px solid var(--ink);border-radius:16px;background:#ffffffc9;box-shadow:3px 3px 0 var(--ink); }
-    .hud-label { font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1.2px;color:#77759a; }
-    .hud-value { margin-top:5px;font-family:"Press Start 2P",monospace;font-size:clamp(18px,3vw,28px); }
-    .timer-track { height:12px;max-width:620px;width:100%;margin:0 auto 12px;background:#fff;border:2px solid var(--ink);border-radius:99px;overflow:hidden; }
-    .timer-fill { height:100%;width:100%;background:linear-gradient(90deg,#67d9a1,#ffd75d,#ff719c);transition:width .2s linear; }
-    .cookie-fullscreen .game-status { text-align:center;font-size:clamp(16px,2.4vw,22px);margin:8px 0; }
-    .cookie-fullscreen .play-area { flex:1;min-height:250px;border:0;border-radius:22px;padding:16px;background:#ffffff65;display:grid;place-items:center; }
-    .cookie-fullscreen .tap-target { width:clamp(200px,43vmin,380px); }
-    .cookie-fullscreen .tap-target:disabled { filter:grayscale(.35); }
-    .cookie-fullscreen .hint { text-align:center;margin:10px 0 0; }
-    .cookie-fullscreen .dialog-actions { justify-content:center; }
-    .float-score { position:fixed;z-index:8;pointer-events:none;color:#a33c8a;font-family:"Press Start 2P";font-size:15px;animation:float-up .8s ease-out forwards; }
-    @keyframes float-up { to { transform:translateY(-70px) scale(1.25);opacity:0; } }
-    @media(max-width:800px){.navlinks a{display:none}.hero{grid-template-columns:1fr}.hero-main h1{font-size:36px}.games{grid-template-columns:1fr}.creator{grid-template-columns:1fr}.hero-card{min-height:300px}}
-    @media(max-width:520px){.cookie-fullscreen .dialog{padding:14px}.cookie-fullscreen .cookie-hud{gap:8px}.hud-card{min-width:105px;padding:9px 12px}.cookie-fullscreen .dialog-head{margin-bottom:4px}}
-    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+    :root{--ink:#20204a;--cream:#fffaf0;--purple:#6867d8;--pink:#ff9ed1;--yellow:#ffd75d;--green:#7fd7b4}*{box-sizing:border-box}body{margin:0;font-family:"DM Sans",sans-serif;color:var(--ink);background:var(--cream)}nav{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;border-bottom:3px solid var(--ink);background:#fff}.brand{display:flex;align-items:center;gap:12px;font:14px "Press Start 2P",monospace}.logo{width:38px;height:38px;border:3px solid var(--ink);border-radius:10px;background:var(--yellow);box-shadow:3px 3px var(--ink)}nav a{color:inherit;text-decoration:none;font-weight:800}main{max-width:1120px;margin:auto;padding:40px 24px 70px}.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:22px}.panel{border:3px solid var(--ink);border-radius:22px;padding:32px;box-shadow:6px 6px var(--ink)}.welcome{background:var(--purple);color:white;min-height:290px}.welcome h1{font-size:clamp(32px,5vw,48px);line-height:1.08;margin:22px 0 12px}.welcome p{font-size:18px;line-height:1.5}.eyebrow{display:inline-block;border:2px solid currentColor;border-radius:20px;padding:7px 11px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px}.cookie-stage{background:var(--yellow);display:grid;place-items:center;position:relative;min-height:290px}.cookie-score{position:absolute;top:18px;left:20px;font:11px "Press Start 2P",monospace}.cookie{width:190px;height:190px;border:4px solid var(--ink);border-radius:50%;background:radial-gradient(circle at 35% 25%,#e6ae70,#bd7645 70%);box-shadow:8px 8px #693d34;font-size:90px;cursor:pointer;touch-action:manipulation}.section-head{display:flex;justify-content:space-between;align-items:end;margin:38px 0 16px}.section-head h2{margin:0}.section-head span{color:#77759a;font-weight:700}.games{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.game-card{padding:18px;border:3px solid var(--ink);border-radius:18px;background:white;box-shadow:4px 4px var(--ink);display:flex;flex-direction:column}.art{height:130px;border:2px solid var(--ink);border-radius:12px;display:grid;place-items:center;font-size:48px;margin-bottom:12px}.pink{background:var(--pink)}.green{background:var(--green)}.blue{background:#a9c7ff}.game-card h3{margin:4px 0}.game-card p{color:#77759a;font-size:14px;min-height:40px}.btn{border:3px solid var(--ink);border-radius:11px;background:var(--yellow);color:var(--ink);padding:11px 14px;font-weight:800;cursor:pointer;box-shadow:3px 3px var(--ink)}.btn:hover{transform:translateY(-1px)}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #00a6a6;outline-offset:3px}.creator{margin-top:30px;background:var(--ink);color:white}.creator h2{margin:0 0 8px}.creator p{color:#d1d1ef}.creator-form{display:grid;gap:12px;margin-top:18px}.creator textarea{width:100%;min-height:95px;border:2px solid #b9b9df;border-radius:12px;padding:13px;font:inherit;resize:vertical}.creator .btn{background:var(--pink)}.creator-status{min-height:22px;color:#ffe7a2;font-weight:700}.result{display:none;margin-top:18px}.result.show{display:block}.result iframe{width:100%;height:min(64vh,560px);border:3px solid var(--pink);border-radius:14px;background:white}.modal{position:fixed;inset:0;background:#171735df;display:none;place-items:center;padding:16px;z-index:5}.modal.open{display:grid}.dialog{width:min(560px,100%);background:var(--cream);border:3px solid var(--ink);border-radius:20px;padding:22px;box-shadow:7px 7px var(--ink)}.dialog-head{display:flex;align-items:center;justify-content:space-between}.dialog-head h2{margin:0}.close{font-size:24px;width:40px;height:40px;border:2px solid var(--ink);border-radius:9px;background:#fff;cursor:pointer}.status{font-weight:800;margin:16px 0}.playarea{height:260px;display:grid;place-items:center;background:white;border:2px solid var(--ink);border-radius:14px;position:relative;overflow:hidden}.big-cookie{width:150px;height:150px;border:3px solid var(--ink);border-radius:50%;background:#c98a52;font-size:68px;cursor:pointer}.field{width:100%;height:100%;position:relative;background:#dff8ed}.star{position:absolute;border:0;background:transparent;font-size:36px;cursor:pointer}.tiles{display:grid;grid-template-columns:repeat(4,58px);gap:8px}.tile{width:58px;height:58px;border:2px solid var(--ink);border-radius:9px;background:#a9c7ff;font-size:24px;cursor:pointer}.dialog-actions{display:flex;gap:12px;margin-top:14px}.cookie-fullscreen{padding:0}.cookie-fullscreen .dialog{width:100%;height:100%;max-width:none;border:0;border-radius:0;display:flex;flex-direction:column;justify-content:center;padding:clamp(16px,5vw,60px);background:radial-gradient(ellipse at center,#fff5cf,#e8d5ff 60%,#d1ddff)}.cookie-fullscreen .playarea{flex:1;min-height:220px;background:#ffffff80}.cookie-fullscreen .big-cookie{width:clamp(190px,42vmin,360px);height:auto;aspect-ratio:1;font-size:clamp(82px,15vmin,145px);box-shadow:0 12px #693d34}.cookie-fullscreen .dialog-head,.cookie-fullscreen .status,.cookie-fullscreen .dialog-actions{text-align:center;justify-content:center}.timer{font:18px "Press Start 2P",monospace}.hint{color:#77759a;font-size:14px}@media(max-width:760px){.hero{grid-template-columns:1fr}.games{grid-template-columns:1fr}.game-card{min-height:0}.welcome{min-height:0}.cookie-stage{min-height:240px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
   </style>
 </head>
 <body>
-  <nav><div class="brand"><div class="logo"></div><span>PIXEL FORGE</span></div><div class="navlinks"><a href="#games">Games</a><a href="#creator">AI Creator</a><div class="avatar">PF</div></div></nav>
+  <nav><div class="brand"><div class="logo"></div><span>PIXEL FORGE</span></div><a href="#creator">AI Creator ↓</a></nav>
   <main>
-    <section class="hero">
-      <div class="hero-card hero-main"><span class="eyebrow">Fresh from the forge</span><h1>One more click.<br>One more high score.</h1><p>Quick games, silly challenges, and endless reasons to say “just one more round.”</p></div>
-      <div class="hero-card game-stage"><div class="score">COOKIES <span id="score">0</span></div><button class="cookie" id="cookie" aria-label="Click to bake a cookie"><i class="chip"></i><i class="chip"></i><i class="chip"></i><i class="chip"></i><i class="chip"></i></button></div>
-    </section>
-    <div class="section-head" id="games"><h2>Pick a game</h2><span>Tap Play to start</span></div>
+    <section class="hero"><div class="panel welcome"><span class="eyebrow">Fresh from the forge</span><h1>One more click.<br>One more high score.</h1><p>Quick games, silly challenges, and endless reasons to say “just one more round.”</p></div><div class="panel cookie-stage"><div class="cookie-score">TOTAL COOKIES <span id="totalCookies">0</span></div><button class="cookie" id="homeCookie" aria-label="Bake a cookie">🍪</button></div></section>
+    <div class="section-head" id="games"><h2>Pick a game</h2><span>Play right here</span></div>
     <section class="games">
-      <article class="game-card"><div class="game-art art1">🍪</div><h3>Cookie Rush</h3><p>Tap the cookie as many times as you can in 10 seconds.</p><button class="play-button" data-game="cookie">Play Cookie Rush →</button></article>
-      <article class="game-card"><div class="game-art art2">★</div><h3>Star Catcher</h3><p>Catch the stars before time runs out. You have 20 seconds.</p><button class="play-button" data-game="stars">Play Star Catcher →</button></article>
-      <article class="game-card"><div class="game-art art3">◆</div><h3>Gem Dash</h3><p>Flip the tiles and find all eight matching gem pairs.</p><button class="play-button" data-game="memory">Play Gem Dash →</button></article>
+      <article class="game-card"><div class="art pink">🍪</div><h3>Cookie Rush</h3><p>Tap the giant cookie as much as you can in 10 seconds.</p><button class="btn" data-game="cookie">Play Cookie Rush →</button></article>
+      <article class="game-card"><div class="art green">⭐</div><h3>Star Catcher</h3><p>Catch as many stars as you can before time runs out.</p><button class="btn" data-game="stars">Play Star Catcher →</button></article>
+      <article class="game-card"><div class="art blue">💎</div><h3>Gem Dash</h3><p>Flip tiles and find all eight matching gem pairs.</p><button class="btn" data-game="memory">Play Gem Dash →</button></article>
     </section>
-    <section class="creator" id="creator"><div><h2>Create with AI</h2><p>The creator needs an AI API provider and a securely stored server-side API key before it can generate games.</p></div><button id="apiInfo">Set up AI connection →</button></section>
+    <section class="panel creator" id="creator"><h2>✨ Create a game with Gemini</h2><p>Describe a tiny game idea. Gemini will build a playable prototype that runs in a separate sandbox.</p><form class="creator-form" id="creatorForm"><textarea id="gamePrompt" maxlength="500" required placeholder="Example: Make a game where I dodge bouncing planets and collect stars..."></textarea><button class="btn" id="generateButton" type="submit">Generate my game →</button><div class="creator-status" id="creatorStatus" role="status" aria-live="polite"></div></form><div class="result" id="gameResult"><h3>Your game</h3><iframe id="generatedGame" title="AI-generated game preview" sandbox="allow-scripts"></iframe></div></section>
   </main>
-  <div class="modal" id="gameModal" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
-    <div class="dialog"><div class="dialog-head"><h2 id="dialogTitle">Game</h2><button class="close-button" id="closeModal" aria-label="Close game">×</button></div>
-      <div class="cookie-hud" id="cookieHud"><div class="hud-card"><div class="hud-label">Round cookies</div><div class="hud-value" id="roundScore">0</div></div><div class="hud-card"><div class="hud-label">Best this device</div><div class="hud-value" id="bestScore">0</div></div><div class="hud-card"><div class="hud-label">Time left</div><div class="hud-value"><span id="timerValue">10</span>s</div></div></div>
-      <div class="timer-track" id="timerTrack" hidden><div class="timer-fill" id="timerFill"></div></div>
-      <div class="game-status" id="gameStatus" aria-live="polite"></div><div class="play-area" id="playArea"></div><div class="dialog-actions"><button class="game-action" id="startGame">Start game</button><button class="game-action" id="restartGame" hidden>Play again</button></div><p class="hint" id="gameHint"></p>
-    </div>
-  </div>
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="gameTitle"><div class="dialog"><div class="dialog-head"><h2 id="gameTitle"></h2><button class="close" id="closeGame" aria-label="Close">×</button></div><div class="status" id="gameStatus" aria-live="polite"></div><div class="playarea" id="playArea"></div><div class="dialog-actions"><button class="btn" id="startGame">Start game</button><button class="btn" id="again" hidden>Play again</button></div><p class="hint" id="hint"></p></div></div>
   <script>
-    const scoreEl = document.getElementById('score');
-    const cookie = document.getElementById('cookie');
-    const modal = document.getElementById('gameModal');
-    const title = document.getElementById('dialogTitle');
-    const status = document.getElementById('gameStatus');
-    const area = document.getElementById('playArea');
-    const hint = document.getElementById('gameHint');
-    const startButton = document.getElementById('startGame');
-    const replayButton = document.getElementById('restartGame');
-    const timerTrack = document.getElementById('timerTrack');
-    const timerFill = document.getElementById('timerFill');
-    const timerValue = document.getElementById('timerValue');
-    const roundScoreEl = document.getElementById('roundScore');
-    const bestScoreEl = document.getElementById('bestScore');
-    let totalCookies = Number(localStorage.getItem('pixelPoints') || 0);
-    let activeGame = '';
-    let roundTimer = null;
-    let starTimer = null;
-    let roundScore = 0;
-    let cookieDeadline = 0;
-    scoreEl.textContent = totalCookies;
-
-    cookie.addEventListener('click', () => { totalCookies++; scoreEl.textContent = totalCookies; localStorage.setItem('pixelPoints', String(totalCookies)); });
-    document.querySelectorAll('[data-game]').forEach(button => button.addEventListener('click', () => openGame(button.dataset.game)));
-    document.getElementById('closeModal').addEventListener('click', closeGame);
-    modal.addEventListener('click', event => { if (event.target === modal) closeGame(); });
-    document.addEventListener('keydown', event => { if (event.key === 'Escape' && modal.classList.contains('open')) closeGame(); });
-    startButton.addEventListener('click', startRound);
-    replayButton.addEventListener('click', startRound);
-    document.getElementById('apiInfo').addEventListener('click', () => alert('To connect the AI creator, choose an API provider (for example OpenAI or Gemini). The API key must be stored as a server-side secret, not in this public HTML file. Tell me which provider you want and I can add the secure backend.'));
-
-    function clearRound() { clearInterval(roundTimer); clearInterval(starTimer); roundTimer = null; starTimer = null; }
-    function openGame(game) {
-      clearRound(); activeGame = game; roundScore = 0; modal.classList.add('open'); modal.classList.toggle('cookie-fullscreen', game === 'cookie');
-      replayButton.hidden = true; startButton.hidden = false; timerTrack.hidden = game !== 'cookie';
-      if (game === 'cookie') {
-        title.textContent = 'Cookie Rush'; status.textContent = 'Ready? Tap fast for 10 seconds!'; hint.textContent = 'Tap the giant cookie as fast as you can. Your best round is saved on this device.';
-        area.innerHTML = '<button class="tap-target" id="tapTarget" aria-label="Tap to bake cookies">🍪</button>';
-        roundScoreEl.textContent = '0'; bestScoreEl.textContent = localStorage.getItem('pixelBestCookieRush') || '0'; timerValue.textContent = '10'; timerFill.style.width = '100%';
-      }
-      if (game === 'stars') { title.textContent = 'Star Catcher'; status.textContent = 'Ready? Catch as many stars as you can!'; hint.textContent = 'Tap or click each star. A new one appears as you catch it.'; area.innerHTML = '<div class="catch-field" id="catchField"></div>'; }
-      if (game === 'memory') { title.textContent = 'Gem Dash'; status.textContent = 'Find all matching gem pairs.'; hint.textContent = 'Choose two tiles at a time. Try to finish in as few moves as possible.'; area.innerHTML = '<div class="memory-grid" id="memoryGrid"></div>'; }
+    const $=s=>document.querySelector(s), modal=$('#modal'), area=$('#playArea'), status=$('#gameStatus');
+    let total=Number(localStorage.getItem('pixelPoints')||0),game='',timer=null,score=0,deadline=0;
+    function updateTotal(){ $('#totalCookies').textContent=total;localStorage.setItem('pixelPoints',String(total)); }
+    updateTotal();$('#homeCookie').onclick=()=>{total++;updateTotal()};
+    document.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>openGame(b.dataset.game));
+    function openGame(kind){ clearInterval(timer);game=kind;score=0;modal.classList.add('open');modal.classList.toggle('cookie-fullscreen',kind==='cookie');$('#again').hidden=true;$('#startGame').hidden=false;
+      if(kind==='cookie'){$('#gameTitle').textContent='Cookie Rush';status.innerHTML='Ready? <span class="timer">10s</span>';area.innerHTML='<button class="big-cookie" id="target" aria-label="Tap to bake cookies">🍪</button>';$('#hint').textContent='Tap as fast as you can. Your best score is saved on this device.'}
+      if(kind==='stars'){$('#gameTitle').textContent='Star Catcher';status.textContent='Catch as many stars as you can in 20 seconds.';area.innerHTML='<div class="field" id="field"></div>';$('#hint').textContent='Tap each star as it appears.'}
+      if(kind==='memory'){$('#gameTitle').textContent='Gem Dash';status.textContent='Find all matching gem pairs.';area.innerHTML='<div class="tiles" id="tiles"></div>';$('#hint').textContent='Flip two tiles per turn and match all eight pairs.'}
     }
-    function closeGame() { clearRound(); modal.classList.remove('open','cookie-fullscreen'); }
-    function startRound() {
-      clearRound(); roundScore = 0; startButton.hidden = true; replayButton.hidden = true;
-      if (activeGame === 'cookie') startCookieRound();
-      if (activeGame === 'stars') startStarRound();
-      if (activeGame === 'memory') startMemoryRound();
+    function finish(message){clearInterval(timer);status.textContent=message;$('#startGame').hidden=true;$('#again').hidden=false;const target=$('#target');if(target)target.disabled=true;}
+    function close(){clearInterval(timer);modal.classList.remove('open','cookie-fullscreen')}
+    $('#closeGame').onclick=close;modal.onclick=e=>{if(e.target===modal)close()};document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});$('#startGame').onclick=run;$('#again').onclick=run;
+    function run(){clearInterval(timer);score=0;$('#again').hidden=true;$('#startGame').hidden=true;
+      if(game==='cookie'){let seconds=10;deadline=Date.now()+10000;const target=$('#target');target.disabled=false;const best=()=>Number(localStorage.getItem('pixelBestCookieRush')||0);status.innerHTML=`Score: <b id="roundScore">0</b> · <span class="timer" id="clock">10s</span> · Best: ${best()}`;target.onclick=()=>{if(Date.now()>=deadline||target.disabled)return;score++;total++;updateTotal();$('#roundScore').textContent=score};timer=setInterval(()=>{let left=Math.max(0,deadline-Date.now());$('#clock').textContent=`${Math.ceil(left/1000)}s`;if(left<=0){target.disabled=true;let record=Math.max(score,best());localStorage.setItem('pixelBestCookieRush',String(record));finish(`Time! You baked ${score} cookies. Best: ${record}`)}},40)}
+      if(game==='stars'){let seconds=20;const field=$('#field');const spawn=()=>{if(!field?.isConnected)return;field.innerHTML='';const star=document.createElement('button');star.className='star';star.textContent='⭐';star.style.left=`${Math.random()*80}%`;star.style.top=`${Math.random()*70}%`;star.onclick=()=>{score++;status.textContent=`Stars: ${score} · ${seconds}s`;spawn()};field.appendChild(star)};spawn();timer=setInterval(()=>{seconds--;status.textContent=`Stars: ${score} · ${seconds}s`;if(seconds<=0)finish(`Time! You caught ${score} stars.`)},1000)}
+      if(game==='memory'){const gems=['💎','🔶','🟣','🟢','🔷','❤️','⭐','🟡'];const deck=[...gems,...gems].sort(()=>Math.random()-.5);let opened=[],pairs=0,moves=0,locked=false;status.textContent='Moves: 0 · Pairs: 0/8';deck.forEach(gem=>{const b=document.createElement('button');b.className='tile';b.textContent='❔';b.onclick=()=>{if(locked||b.dataset.done||opened.includes(b))return;b.textContent=gem;opened.push(b);if(opened.length===2){moves++;locked=true;const [a,c]=opened;if(a.textContent===c.textContent){a.dataset.done=c.dataset.done='1';pairs++;opened=[];locked=false;status.textContent=`Moves: ${moves} · Pairs: ${pairs}/8`;if(pairs===8)finish(`You matched every gem in ${moves} moves!`)}else setTimeout(()=>{a.textContent=c.textContent='❔';opened=[];locked=false;status.textContent=`Moves: ${moves} · Pairs: ${pairs}/8`},650)}};$('#tiles').appendChild(b)})}
     }
-    function startCookieRound() {
-      const duration = 10;
-      const target = document.getElementById('tapTarget');
-      target.disabled = false;
-      cookieDeadline = Date.now() + duration * 1000;
-      roundScoreEl.textContent = '0'; timerValue.textContent = String(duration); timerFill.style.width = '100%';
-      status.textContent = 'Go! Go! Go!';
-      target.onclick = event => {
-        if (Date.now() >= cookieDeadline || target.disabled) return;
-        roundScore++; totalCookies++;
-        scoreEl.textContent = totalCookies; roundScoreEl.textContent = String(roundScore);
-        localStorage.setItem('pixelPoints', String(totalCookies));
-        popScore(event.clientX, event.clientY);
-      };
-      roundTimer = setInterval(() => {
-        const remaining = Math.max(0, cookieDeadline - Date.now());
-        const seconds = Math.ceil(remaining / 1000);
-        timerValue.textContent = String(seconds);
-        timerFill.style.width = `${remaining / (duration * 1000) * 100}%`;
-        if (remaining <= 0) {
-          target.disabled = true;
-          const best = Math.max(roundScore, Number(localStorage.getItem('pixelBestCookieRush') || 0));
-          localStorage.setItem('pixelBestCookieRush', String(best)); bestScoreEl.textContent = String(best);
-          finishRound(`Time! You baked ${roundScore} ${roundScore === 1 ? 'cookie' : 'cookies'}!`);
-        }
-      }, 50);
-    }
-    function popScore(x, y) {
-      if (!Number.isFinite(x) || !Number.isFinite(y)) return;
-      const pop = document.createElement('span'); pop.className = 'float-score'; pop.textContent = '+1';
-      pop.style.left = `${x}px`; pop.style.top = `${y}px`; document.body.appendChild(pop); pop.addEventListener('animationend', () => pop.remove(), {once:true});
-    }
-    function startStarRound() {
-      let seconds = 20; status.textContent = `Stars: 0 · ${seconds}s`; const field = document.getElementById('catchField');
-      const spawn = () => { if (!field.isConnected) return; field.innerHTML = ''; const star = document.createElement('button'); star.className = 'falling-star'; star.textContent = '⭐'; star.setAttribute('aria-label','Catch star'); star.style.left = `${5 + Math.random()*78}%`; star.style.top = `${5 + Math.random()*70}%`; star.onclick = () => { roundScore++; status.textContent = `Stars: ${roundScore} · ${seconds}s`; spawn(); }; field.appendChild(star); };
-      spawn(); starTimer = setInterval(spawn, 1150);
-      roundTimer = setInterval(() => { seconds--; status.textContent = `Stars: ${roundScore} · ${seconds}s`; if (seconds <= 0) finishRound(`Time! You caught ${roundScore} stars.`); }, 1000);
-    }
-    function startMemoryRound() {
-      const gems = ['💎','🔶','🟣','🟢','🔷','❤️','⭐','🟡'];
-      const cards = [...gems, ...gems].sort(() => Math.random() - 0.5).map((gem,index) => ({gem,index,matched:false}));
-      let flipped = []; let locked = false; let moves = 0; let matches = 0; status.textContent = 'Moves: 0 · Pairs: 0/8';
-      const grid = document.getElementById('memoryGrid');
-      cards.forEach(card => { const tile = document.createElement('button'); tile.className = 'memory-tile'; tile.textContent = '❔'; tile.setAttribute('aria-label','Hidden gem'); tile.onclick = () => {
-        if (locked || card.matched || flipped.some(item => item.card === card)) return;
-        tile.textContent = card.gem; flipped.push({card,tile});
-        if (flipped.length === 2) { moves++; locked = true; const [a,b] = flipped; if (a.card.gem === b.card.gem) { a.card.matched = b.card.matched = true; matches++; flipped = []; locked = false; status.textContent = `Moves: ${moves} · Pairs: ${matches}/8`; if (matches === 8) finishRound(`You found all the pairs in ${moves} moves!`); } else { status.textContent = `Moves: ${moves} · Pairs: ${matches}/8`; setTimeout(() => { a.tile.textContent = b.tile.textContent = '❔'; flipped = []; locked = false; }, 700); } }
-      }; grid.appendChild(tile); });
-    }
-    function finishRound(message) { clearRound(); status.textContent = message; startButton.hidden = true; replayButton.hidden = false; }
+    $('#creatorForm').onsubmit=async e=>{e.preventDefault();const prompt=$('#gamePrompt').value.trim(),button=$('#generateButton'),label=$('#creatorStatus'),result=$('#gameResult');if(!prompt)return;button.disabled=true;label.textContent='Gemini is forging your game…';result.classList.remove('show');try{const response=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt})});const data=await response.json();if(!response.ok)throw new Error(data.error||'Could not generate the game.');$('#generatedGame').srcdoc=data.html;result.classList.add('show');label.textContent='Your game is ready — try it below!'}catch(error){label.textContent=error.message||'Something went wrong. Please try again.'}finally{button.disabled=false}};
   </script>
 </body>
 </html>
